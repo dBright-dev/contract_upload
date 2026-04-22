@@ -1,0 +1,20 @@
+﻿@model contractexample.Models.Contract
+
+<h2>Contract Details</h2>
+
+<div>
+    <p><strong>ClientId:</strong> @Model.ClientId</p>
+    <p><strong>StartDate:</strong> @Model.StartDate.ToShortDateString()</p>
+    <p><strong>EndDate:</strong> @Model.EndDate.ToShortDateString()</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <p><strong>ServiceLevel:</strong> @Model.ServiceLevel</p>
+    <p><strong>ContractValue:</strong> @Model.ContractValue</p>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.FilePath))
+{
+    <p>
+        <a asp-action="Download" asp-route-id="@Model.Id" class="btn btn-info">Download PDF</a>
+    </p>
+}
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

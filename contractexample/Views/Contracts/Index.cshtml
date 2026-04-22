@@ -1,0 +1,40 @@
+﻿@model IEnumerable<contractexample.Models.Contract>
+
+<h2>Contracts</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Contract</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ClientId</th>
+            <th>StartDate</th>
+            <th>EndDate</th>
+            <th>Status</th>
+            <th>ServiceLevel</th>
+            <th>ContractValue</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var contract in Model)
+        {
+            <tr>
+                <td>@contract.ClientId</td>
+                <td>@contract.StartDate.ToShortDateString()</td>
+                <td>@contract.EndDate.ToShortDateString()</td>
+                <td>@contract.Status</td>
+                <td>@contract.ServiceLevel</td>
+                <td>@contract.ContractValue</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@contract.Id">Details</a> |
+                    <a asp-action="Upload" asp-route-id="@contract.Id">Upload PDF</a> |
+                    <a asp-action="Download" asp-route-id="@contract.Id">Download PDF</a> |
+                    <a asp-action="Delete" asp-route-id="@contract.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
